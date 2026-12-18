@@ -1,8 +1,22 @@
 #include "library/tabs/home.h"
 #include "library/interface.h"
+#include "library/tabs/edit.h"
 #include <ncurses.h>
 
+std::shared_ptr<Book> selected_book = nullptr;
+bool quit_edit = true;
+
+void SetBook(std::shared_ptr<Book> book) {
+  selected_book = book;
+  quit_edit = false;
+}
+
 void DrawHome(Interface &interface, Library &library) {
+  if (selected_book && !quit_edit) {
+    DrawEdit(interface, selected_book, quit_edit);
+    return;
+  }
+
   int line = 0;
   interface.AddText({0, line}, "Welcome Back.", 0);
   line += 2;
@@ -13,8 +27,9 @@ void DrawHome(Interface &interface, Library &library) {
   interface.AddSeparator(line);
   line++;
   for (auto book : library.GetBooks()) {
-    interface.AddButton({0, line}, book.title, A_BOLD,
-                        [&library, book]() { library.RemoveBook(book); });
-    interface.AddText({20, line++}, book.author, A_ITALIC);
+    bool open_edit = false;
+    interface.AddButton({0, line}, book->title, A_BOLD,
+                        [book]() { SetBook(book); });
+    interface.AddText({20, line++}, book->author, A_ITALIC);
   }
 }

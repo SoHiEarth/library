@@ -2,6 +2,7 @@
 #define LIBRARY_LIBRARY_H
 
 #include <filesystem>
+#include <memory>
 #include <pugixml.hpp>
 #include <vector>
 
@@ -34,12 +35,12 @@ private:
   pugi::xml_document doc;
   pugi::xml_node library_node;
   pugi::xml_node books_node;
-  std::vector<Book> books_;
+  std::vector<std::shared_ptr<Book>> books_;
 
 public:
-  std::vector<Book> &GetBooks();
+  std::vector<std::shared_ptr<Book>> &GetBooks();
   void NewBook(std::string title, std::string author);
-  void RemoveBook(Book book);
+  void RemoveBook(std::shared_ptr<Book> book);
   Library();
   ~Library();
 };

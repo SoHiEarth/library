@@ -19,9 +19,9 @@ void DrawShelf(Interface &interface, Library &library) {
   interface.AddSeparator(line++);
 
   for (auto book : library.GetBooks()) {
-    interface.AddText({0, line}, "[ " + FormatToString(book.format) + " ]");
-    interface.AddButton({10, line}, book.title, A_BOLD,
+    interface.AddText({0, line}, "[ " + FormatToString(book->format) + " ]");
+    interface.AddButton({10, line}, book->title, A_BOLD,
                         [&library, book]() { library.RemoveBook(book); });
-    interface.AddText({25, line++}, book.author, A_ITALIC);
+    interface.AddText({25, line++}, book->author, A_ITALIC);
   }
 }

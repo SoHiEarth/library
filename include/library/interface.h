@@ -25,10 +25,13 @@ struct Text {
 
 struct Button : public Text {
   std::function<void()> func;
+  std::function<std::string()> set_func;
   Button() = default;
   Button(Position position_, std::string text_, int style_,
-         const std::function<void()> &func_, int flags_ = 0)
-      : Text(position_, text_, style_, flags_), func(func_) {}
+         const std::function<void()> &func_, int flags_ = 0,
+         const std::function<std::string()> &set_func_ = {})
+      : Text(position_, text_, style_, flags_), func(func_),
+        set_func(set_func_) {}
 };
 
 class InterfaceSettings {
@@ -49,8 +52,11 @@ private:
 public:
   void AddText(Position position, std::string text, int style = 0,
                int flags = 0);
+  void AddInput(Position position, std::string *text, int style = 0,
+                int flags = 0);
   void AddButton(Position position, std::string text, int style = 0,
-                 const std::function<void()> &func = {}, int flags = 0);
+                 const std::function<void()> &func = {}, int flags = 0,
+                 const std::function<std::string()> &set_func = {});
   void AddSeparator(int y, std::string character = "-", int flags = 0);
   void HandleInput(int ch);
   void DrawTabBar(Tab &current_tab);

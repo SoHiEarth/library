@@ -2,15 +2,38 @@
 #include "ncurses.h"
 #include <format>
 
+void InputText(std::string *text) {
+  while (true) {
+    auto ch = getch();
+    if (ch == '\n')
+      return;
+    else if (ch == KEY_BACKSPACE) {
+      if (!text->empty()) {
+        text->pop_back();
+      }
+    } else if (ch >= 0 && ch <= 255 &&
+               std::isprint(static_cast<unsigned char>(ch))) {
+      *text += static_cast<char>(ch);
+    }
+  }
+}
+
 void Interface::AddText(Position position, std::string text, int style,
                         int flags) {
   content_.push_back(std::make_shared<Text>(position, text, style, flags));
 }
 
+void Interface::AddInput(Position position, std::string *text, int style,
+                         int flags) {
+  AddButton(
+      position, "Input Text", style, [text]() { InputText(text); }, flags);
+}
+
 void Interface::AddButton(Position position, std::string text, int style,
-                          const std::function<void()> &func, int flags) {
+                          const std::function<void()> &func, int flags,
+                          const std::function<std::string()> &set_func) {
   auto button_object =
-      std::make_shared<Button>(position, text, style, func, flags);
+      std::make_shared<Button>(position, text, style, func, flags, set_func);
   content_.push_back(button_object);
   buttons_.push_back(button_object);
 }
@@ -40,6 +63,7 @@ void Interface::HandleInput(int ch) {
     if (current_button) {
       try {
         current_button->func();
+        current_button->text = current_button->set_func();
       } catch (const std::exception &e) {
         move(LINES - 1, 0);
         clrtoeol();
@@ -96,8 +120,9 @@ void Interface::Draw() {
                text->position.x + settings.left_padding, text->text.c_str());
     attroff(text->style);
   }
-  if (current_button)
+  if (current_button) {
     current_button->style &= ~A_REVERSE;
+  }
 }
 
 void Interface::Reset() {
