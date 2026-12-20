@@ -1,5 +1,14 @@
 # library
+
 A CLI tool that acts as a manager for small home libraries.
+
+## Motivation
+
+I wanted a way to sort all of my papers I downloaded and stored from multiple sources, most with cryptic filenames like "199708311420.pdf" (???)
+
+Similar to Plex for movies, this tool serves as a way to organize all of my digital papers into a single database, complete with metadata and notes.
+
+_**Planned Feature**_: It can also act as a unified gateway to retrieve papers from multiple sources, such as arXiv and PubMed.
 
 ## Usage
 
@@ -10,8 +19,11 @@ Invoke the tool with the `lib` command.
 ### Required Libraries
 
 - `ncurses`
+
 > Installed by default on MacOS and most Linux distros.
+
 - `pugixml`
+
 > Install using the package manager of your choice.
 
 ### Building
@@ -20,3 +32,14 @@ Invoke the tool with the `lib` command.
 2. `cd` into the directory.
 3. `cmake -B build`
 4. `cmake --build build`
+
+## Planned Features
+
+- [x] Adding books to the library
+- [x] Removing books from the library
+- [ ] Retriving metadata from local files and online sources
+- [ ] Retrieving papers from online providers
+- [ ] Adding local files as books
+- [ ] Notes database, both per-book and global
+- [ ] Searching for books
+- [ ] Sorting books
