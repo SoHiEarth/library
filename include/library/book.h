@@ -32,7 +32,7 @@ struct Paper {
 
   Metadata metadata{};
   std::optional<ProviderData> provider_data;
-  std::optional<std::filesystem::path> local_pdf_path;
+  std::optional<std::string> local_pdf_path;
 
   // sorting
   std::vector<std::string> tags{};

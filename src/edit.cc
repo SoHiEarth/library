@@ -1,10 +1,24 @@
 #include "library/tabs/edit.h"
 #include "library/interface.h"
 #include <ncurses.h>
+#include <sys/wait.h>
+#include <unistd.h>
 
 constexpr int value_margin = 15;
 
 namespace {
+void OpenPDF(const char *filePath) {
+#ifdef __APPLE__
+  const char *opener = "open";
+#else
+  const char *opener = "xdg-open";
+#endif
+  pid_t pid = fork();
+  if (pid == 0) {
+    execlp(opener, opener, filePath, (char *)nullptr);
+    _exit(127);
+  }
+}
 
 std::string FormatTimePoint(const std::chrono::system_clock::time_point &tp) {
   std::time_t time = std::chrono::system_clock::to_time_t(tp);
@@ -124,9 +138,21 @@ void DrawEdit(Interface &interface, Library &library,
         {value_margin, line++}, "[ Add Local PDF Path ]", A_BOLD,
         [paper]() { paper->local_pdf_path = std::filesystem::path{}; });
   } else {
-    // TODO: Make a file picker for this
-    std::string path_str = paper->local_pdf_path->string();
-    interface.AddInput({value_margin, line++}, &path_str);
+    interface.AddInput({value_margin, line++}, &paper->local_pdf_path.value());
+    if (!std::filesystem::exists(paper->local_pdf_path.value())) {
+      interface.AddText({value_margin, line++}, "(File does not exist)", A_DIM);
+    } else if (!std::filesystem::is_regular_file(
+                   paper->local_pdf_path.value())) {
+      interface.AddText({value_margin, line++}, "(Not a regular file)", A_DIM);
+    } else {
+      interface.AddText({value_margin, line++}, "(File exists)", A_DIM);
+    }
+    if (std::filesystem::exists(paper->local_pdf_path.value()) &&
+        std::filesystem::is_regular_file(paper->local_pdf_path.value())) {
+      interface.AddButton(
+          {value_margin, line++}, "[ Open PDF ]", A_BOLD,
+          [paper]() { OpenPDF(paper->local_pdf_path.value().c_str()); });
+    }
   }
 
   line += 2;

@@ -29,7 +29,7 @@ Invoke the tool with the `lib` command.
 ### Building
 
 1. Clone the repo using `git clone https://github.com/sohiearth/library lib` (Use the `lib` directory to prevent conflicts with MacOS)
-2. `cd` into the directory.
+2. `cd` into the cloned directory.
 3. `cmake -B build`
 4. `cmake --build build`
 
@@ -37,9 +37,9 @@ Invoke the tool with the `lib` command.
 
 - [x] Adding papers to the library
 - [x] Removing papers from the library
+- [x] Adding and opening local files as papers
 - [ ] Retriving metadata from local files and online sources
 - [ ] Retrieving papers from online providers
-- [ ] Adding local files as papers
 - [ ] Notes database, both per-paper and global
 - [ ] Searching for papers
 - [ ] Sorting papers
