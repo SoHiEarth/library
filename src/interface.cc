@@ -122,12 +122,20 @@ void Interface::DrawTabBar(Tab &current_tab) {
     AddSeparator(2, "─", kIgnoreSettings);
 }
 
+int scroll_offset = 0;
 void Interface::Draw() {
   clear();
   std::shared_ptr<Button> current_button;
   if (!buttons_.empty()) {
     selected = std::clamp(selected, 0, static_cast<int>(buttons_.size()) - 1);
     current_button = buttons_.at(selected);
+    int y = current_button->position.y + settings.top_padding - scroll_offset;
+    if (y < settings.top_padding) {
+      scroll_offset -= settings.top_padding - y;
+    } else if (y >= LINES - 1) {
+      scroll_offset += y - (LINES - 2);
+    }
+    scroll_offset = std::max(0, scroll_offset);
   }
 
   if (current_button)
@@ -142,7 +150,7 @@ void Interface::Draw() {
       continue;
     }
     attron(text->style);
-    int y_position = text->position.y;
+    int y_position = text->position.y - scroll_offset;
     int x_position = text->position.x;
     if (!ignore_settings) {
       y_position += settings.top_padding;
@@ -163,7 +171,7 @@ void Interface::Draw() {
   }
   if (current_button)
     current_button->style &= ~A_REVERSE;
-  mvaddstr(LINES - 2, 0,
+  mvaddstr(LINES - 1, 0,
            "Use arrow keys to navigate, Enter to select. Press 'q' to quit.");
 }
 
