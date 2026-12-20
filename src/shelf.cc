@@ -3,11 +3,11 @@
 #include <ncurses.h>
 
 namespace {
-std::shared_ptr<Book> selected_book = nullptr;
+std::shared_ptr<Paper> selected_Paper = nullptr;
 bool quit_edit = true;
 
-void SetBook(std::shared_ptr<Book> book) {
-  selected_book = book;
+void SetPaper(std::shared_ptr<Paper> Paper) {
+  selected_Paper = Paper;
   quit_edit = false;
 }
 
@@ -19,36 +19,36 @@ std::string TruncateString(const std::string &str, size_t max_length) {
 }
 } // namespace
 
-std::string FormatToString(BookFormat format) {
+std::string FormatToString(PaperFormat format) {
   switch (format) {
-  case BookFormat::Physical:
-    return "PHYS";
-  case BookFormat::Digital:
-    return "DIGI";
+  case PaperFormat::Physical:
+    return "PHYSICAL";
+  case PaperFormat::Local:
+    return "LOCAL (PDF)";
   default:
     return "UNKNOWN";
   }
 }
 
 void DrawShelf(Interface &interface, Library &library) {
-  if (selected_book && !quit_edit) {
-    DrawEdit(interface, library, selected_book, quit_edit);
+  if (selected_Paper && !quit_edit) {
+    DrawEdit(interface, library, selected_Paper, quit_edit);
     return;
   }
 
   int line = 0;
-  interface.AddButton({0, line++}, "[ Add New Book ]", A_BOLD, [&library]() {
-    library.NewBook("Title Not Set", "Author Not Set");
-    SetBook(library.GetBooks().back());
+  interface.AddButton({0, line++}, "[ Add New Paper ]", A_BOLD, [&library]() {
+    library.NewPaper("Title Not Set", "Author Not Set");
+    SetPaper(library.GetPapers().back());
     quit_edit = false;
   });
 
   interface.AddSeparator(line++);
 
-  for (auto book : library.GetBooks()) {
-    interface.AddText({0, line}, "[ " + FormatToString(book->format) + " ]");
-    interface.AddButton({15, line}, TruncateString(book->title, 29), A_BOLD,
-                        [book]() { SetBook(book); });
-    interface.AddText({45, line++}, book->author, A_ITALIC);
+  for (auto Paper : library.GetPapers()) {
+    interface.AddText({0, line}, "[ " + FormatToString(Paper->format) + " ]");
+    interface.AddButton({15, line}, TruncateString(Paper->title, 29), A_BOLD,
+                        [Paper]() { SetPaper(Paper); });
+    interface.AddText({45, line++}, Paper->author, A_ITALIC);
   }
 }

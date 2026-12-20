@@ -8,25 +8,30 @@
 
 constexpr std::string library_path = "library.xml";
 
-enum class BookFormat { Physical, Digital };
+enum class PaperFormat {
+  Physical,
+  Local,
+  arXiv,
+  DOI,
+};
 
-struct Book {
-  pugi::xml_node book_node;
-  BookFormat format = BookFormat::Physical;
+struct Paper {
+  pugi::xml_node paper_node;
+  PaperFormat format = PaperFormat::Physical;
   std::string title;
   std::string author;
 
-  Book() = default;
-  Book(std::string title_, std::string author_)
+  Paper() = default;
+  Paper(std::string title_, std::string author_)
       : title(title_), author(author_) {}
 
-  bool operator==(const Book &book_) const {
-    return (title == book_.title) && (author == book_.author);
+  bool operator==(const Paper &paper_) const {
+    return (title == paper_.title) && (author == paper_.author);
   }
 };
 
-struct DigitalBook : public Book {
-  BookFormat format = BookFormat::Digital;
+struct LocalPaper : public Paper {
+  PaperFormat format = PaperFormat::Local;
   std::filesystem::path document_path;
 };
 
@@ -34,13 +39,14 @@ class Library {
 private:
   pugi::xml_document doc;
   pugi::xml_node library_node;
-  pugi::xml_node books_node;
-  std::vector<std::shared_ptr<Book>> books_;
+  pugi::xml_node papers_node;
+  std::vector<std::shared_ptr<Paper>> papers_;
 
 public:
-  std::vector<std::shared_ptr<Book>> &GetBooks();
-  void NewBook(std::string title, std::string author);
-  void RemoveBook(std::shared_ptr<Book> book);
+  std::vector<std::shared_ptr<Paper>> &GetPapers();
+  void AddPaper(std::shared_ptr<Paper> paper);
+  void NewPaper(std::string title, std::string author);
+  void RemovePaper(std::shared_ptr<Paper> paper);
   Library();
   ~Library();
 };

@@ -134,6 +134,10 @@ void Interface::Draw() {
   if (current_button) {
     current_button->style &= ~A_REVERSE;
   }
+
+  // Basic commands
+  mvaddstr(LINES - 2, 0,
+           "Use arrow keys to navigate, Enter to select. Press 'q' to quit.");
 }
 
 void Interface::Reset() {

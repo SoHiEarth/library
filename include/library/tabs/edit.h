@@ -5,6 +5,6 @@
 #include "library/library.h"
 
 void DrawEdit(Interface &interface, Library &library,
-              std::shared_ptr<Book> book, bool &quit_edit);
+              std::shared_ptr<Paper> paper, bool &quit_edit);
 
 #endif // LIBRARY_TABS_EDIT_H

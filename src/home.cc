@@ -4,11 +4,11 @@
 #include <ncurses.h>
 
 namespace {
-std::shared_ptr<Book> selected_book = nullptr;
+std::shared_ptr<Paper> selected_paper = nullptr;
 bool quit_edit = true;
 
-void SetBook(std::shared_ptr<Book> book) {
-  selected_book = book;
+void SetPaper(std::shared_ptr<Paper> paper) {
+  selected_paper = paper;
   quit_edit = false;
 }
 
@@ -21,8 +21,8 @@ std::string TruncateString(const std::string &str, size_t max_length) {
 } // namespace
 
 void DrawHome(Interface &interface, Library &library) {
-  if (selected_book && !quit_edit) {
-    DrawEdit(interface, library, selected_book, quit_edit);
+  if (selected_paper && !quit_edit) {
+    DrawEdit(interface, library, selected_paper, quit_edit);
     return;
   }
 
@@ -30,17 +30,17 @@ void DrawHome(Interface &interface, Library &library) {
   interface.AddText({0, line}, "Welcome Back.", 0);
   line += 2;
   interface.AddText({0, line}, "Your Shelf", A_BOLD | A_ITALIC);
-  interface.AddButton({15, line++}, "[ Add New Book ]", 0, [&library]() {
-    library.NewBook("Title Not Set", "Author Not Set");
-    SetBook(library.GetBooks().back());
+  interface.AddButton({15, line++}, "[ Add New Paper ]", 0, [&library]() {
+    library.NewPaper("Title Not Set", "Author Not Set");
+    SetPaper(library.GetPapers().back());
     quit_edit = false;
   });
   interface.AddSeparator(line);
   line++;
-  for (auto book : library.GetBooks()) {
+  for (auto paper : library.GetPapers()) {
     bool open_edit = false;
-    interface.AddButton({0, line}, TruncateString(book->title, 29), A_BOLD,
-                        [book]() { SetBook(book); });
-    interface.AddText({30, line++}, book->author, A_ITALIC);
+    interface.AddButton({0, line}, TruncateString(paper->title, 29), A_BOLD,
+                        [paper]() { SetPaper(paper); });
+    interface.AddText({30, line++}, paper->author, A_ITALIC);
   }
 }
