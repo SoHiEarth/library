@@ -1,4 +1,5 @@
 #include "library/library.h"
+#include <filesystem>
 
 constexpr std::string library_path = "library.xml";
 

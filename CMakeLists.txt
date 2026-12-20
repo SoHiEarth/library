@@ -20,6 +20,7 @@ find_package(pugixml REQUIRED)
 add_executable(lib)
 target_sources(lib PRIVATE
   src/arxiv_provider.cc
+  src/jstage_provider.cc
   src/http_client.cc
   src/notes.cc
   src/search.cc

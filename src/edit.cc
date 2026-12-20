@@ -1,5 +1,6 @@
 #include "library/tabs/edit.h"
 #include "library/interface.h"
+#include <filesystem>
 #include <ncurses.h>
 #include <sys/wait.h>
 #include <unistd.h>

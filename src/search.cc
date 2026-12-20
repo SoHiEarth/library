@@ -1,6 +1,6 @@
 #include "library/tabs/search.h"
 #include "library/interface.h"
-#include "library/providers/arxiv.h"
+#include "library/providers/jstage.h"
 #include <ncurses.h>
 
 bool submit_search = false;
@@ -29,9 +29,9 @@ void DrawSearch(Interface &interface, Library &library) {
   interface.AddButton(
       {40, line++}, "[ Search ]", 0,
       [&]() {
-        ArxivProvider arxiv_provider;
+        JStageProvider provider;
         searched_papers.clear();
-        searched_papers = arxiv_provider.search(current_query, 10);
+        searched_papers = provider.search(current_query, 10);
         submit_search = true;
       },
       kForceRightAlign);
@@ -57,8 +57,8 @@ void DrawSearch(Interface &interface, Library &library) {
         interface.AddText({0, line++}, "[ Already in Library ]", A_DIM);
       } else {
         interface.AddButton({0, line++}, "[ Add to Library ]", 0, [&]() {
-          ArxivProvider arxiv_provider;
-          library.AddPaper(arxiv_provider.get(paper.provider_data->doi));
+          JStageProvider provider;
+          library.AddPaper(provider.get(paper.provider_data->doi));
         });
       }
       interface.AddSeparator(line++);

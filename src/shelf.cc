@@ -36,6 +36,8 @@ std::string FormatToString(PaperFormat format) {
     return "Local";
   case PaperFormat::arXiv:
     return "arXiv";
+  case PaperFormat::JStage:
+    return "J-STAGE";
   default:
     return "UNKNOWN";
   }

@@ -2,7 +2,6 @@
 #define LIBRARY_BOOK_H
 
 #include <chrono>
-#include <filesystem>
 #include <optional>
 #include <pugixml.hpp>
 #include <vector>
@@ -11,6 +10,7 @@ enum class PaperFormat {
   Unknown,
   Local,
   arXiv,
+  JStage,
 };
 
 struct Metadata {
