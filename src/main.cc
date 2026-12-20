@@ -44,6 +44,6 @@ int main() {
     interface.HandleInput(ch);
   }
 
-  library.reset();
   endwin();
+  library.reset();
 }

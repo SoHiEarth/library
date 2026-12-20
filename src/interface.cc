@@ -2,7 +2,8 @@
 #include "ncurses.h"
 #include <format>
 
-void InputText(std::string *text) {
+void InputText(Button *button, std::string *text,
+               const std::function<void()> &callback) {
   while (true) {
     auto ch = getch();
     if (ch == '\n')
@@ -15,18 +16,16 @@ void InputText(std::string *text) {
                std::isprint(static_cast<unsigned char>(ch))) {
       *text += static_cast<char>(ch);
     }
+    button->text = *text;
+    if (callback) {
+      callback();
+    }
   }
 }
 
 void Interface::AddText(Position position, std::string text, int style,
                         int flags) {
   content_.push_back(std::make_shared<Text>(position, text, style, flags));
-}
-
-void Interface::AddInput(Position position, std::string *text, int style,
-                         int flags) {
-  AddButton(
-      position, "Input Text", style, [text]() { InputText(text); }, flags);
 }
 
 void Interface::AddButton(Position position, std::string text, int style,
@@ -36,6 +35,17 @@ void Interface::AddButton(Position position, std::string text, int style,
       std::make_shared<Button>(position, text, style, func, flags, set_func);
   content_.push_back(button_object);
   buttons_.push_back(button_object);
+}
+
+void Interface::AddInput(Position position, std::string *text, int style,
+                         int flags) {
+  auto button =
+      std::make_shared<Button>(position, *text, style, nullptr, flags);
+  button->func = [button, text, this]() {
+    InputText(button.get(), text, [this]() { this->Draw(); });
+  };
+  content_.push_back(button);
+  buttons_.push_back(button);
 }
 
 void Interface::AddSeparator(int y, std::string separator, int flags) {
@@ -63,7 +73,8 @@ void Interface::HandleInput(int ch) {
     if (current_button) {
       try {
         current_button->func();
-        current_button->text = current_button->set_func();
+        if (current_button->set_func)
+          current_button->text = current_button->set_func();
       } catch (const std::exception &e) {
         move(LINES - 1, 0);
         clrtoeol();

@@ -8,11 +8,13 @@ void Library::NewBook(std::string title, std::string author) {
   book_node.append_attribute("author") = author.c_str();
   books_.push_back(std::make_shared<Book>(title, author));
   books_.back()->book_node = book_node;
+  doc.save_file(library_path.c_str());
 }
 
 void Library::RemoveBook(std::shared_ptr<Book> book) {
   books_node.remove_child(book->book_node);
   std::erase(books_, book);
+  doc.save_file(library_path.c_str());
 }
 
 Library::Library() {
