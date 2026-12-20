@@ -6,10 +6,20 @@ std::vector<std::shared_ptr<Paper>> &Library::GetPapers() { return papers_; }
 
 void Library::AddPaper(const AddPaperOptions &options) {
   auto new_paper = std::make_shared<Paper>();
+  new_paper->format = options.format;
   new_paper->metadata = options.metadata;
   new_paper->provider_data = options.provider_data;
   new_paper->local_pdf_path = options.local_pdf_path;
   papers_.push_back(new_paper);
+}
+
+bool Library::ContainsPaper(const std::string &doi) {
+  for (const auto &paper : papers_) {
+    if (paper->provider_data && paper->provider_data->doi == doi) {
+      return true;
+    }
+  }
+  return false;
 }
 
 void Library::RemovePaper(std::shared_ptr<Paper> paper) {
@@ -35,6 +45,8 @@ Library::Library() {
   auto papers_node = library_node.child("papers");
   for (auto paper_node : papers_node.children("paper")) {
     auto paper = std::make_shared<Paper>();
+    paper->format =
+        static_cast<PaperFormat>(paper_node.attribute("format").as_int());
     paper->metadata.title = paper_node.attribute("title").as_string();
 
     auto authors_node = paper_node.child("authors");
@@ -96,6 +108,7 @@ Library::~Library() {
   auto papers_node = library_node.append_child("papers");
   for (const auto &paper : papers_) {
     auto paper_node = papers_node.append_child("paper");
+    paper_node.append_attribute("format") = static_cast<int>(paper->format);
     paper_node.append_attribute("title") = paper->metadata.title.c_str();
     auto authors_node = paper_node.append_child("authors");
     for (const auto &author : paper->metadata.authors) {

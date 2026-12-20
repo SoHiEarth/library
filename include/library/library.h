@@ -1,7 +1,7 @@
 #ifndef LIBRARY_LIBRARY_H
 #define LIBRARY_LIBRARY_H
 
-#include "library/book.h"
+#include "library/paper.h"
 #include <pugixml.hpp>
 
 struct AddPaperOptions {
@@ -17,6 +17,7 @@ private:
 
 public:
   std::vector<std::shared_ptr<Paper>> &GetPapers();
+  bool ContainsPaper(const std::string &doi);
   void AddPaper(const AddPaperOptions &options);
   void RemovePaper(std::shared_ptr<Paper> paper);
   Library();

@@ -38,8 +38,8 @@ Invoke the tool with the `lib` command.
 - [x] Adding papers to the library
 - [x] Removing papers from the library
 - [x] Adding and opening local files as papers
+- [x] Retrieving papers from online providers
 - [ ] Retriving metadata from local files and online sources
-- [ ] Retrieving papers from online providers
 - [ ] Notes database, both per-paper and global
 - [ ] Searching for papers
 - [ ] Sorting papers

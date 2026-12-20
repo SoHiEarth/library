@@ -5,6 +5,7 @@
 #include "library/interface.h"
 #include "library/library.h"
 #include "library/tabs/home.h"
+#include "library/tabs/search.h"
 #include "library/tabs/shelf.h"
 
 int main() {
@@ -33,6 +34,10 @@ int main() {
       break;
     case Tab::kShelf:
       DrawShelf(interface, library.value());
+      break;
+    case Tab::kSearch:
+      DrawSearch(interface, library.value());
+      break;
     default:
       break;
     }

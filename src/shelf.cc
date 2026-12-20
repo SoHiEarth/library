@@ -33,9 +33,9 @@ std::string FormatAuthors(const std::vector<std::string> &authors) {
 std::string FormatToString(PaperFormat format) {
   switch (format) {
   case PaperFormat::Local:
-    return "LOCAL (PDF)";
+    return "Local";
   case PaperFormat::arXiv:
-    return "arXiv (PDF)";
+    return "arXiv";
   default:
     return "UNKNOWN";
   }
@@ -58,9 +58,9 @@ void DrawShelf(Interface &interface, Library &library) {
 
   for (auto Paper : library.GetPapers()) {
     interface.AddText({0, line}, "[ " + FormatToString(Paper->format) + " ]");
-    interface.AddButton({15, line}, TruncateString(Paper->metadata.title, 29),
+    interface.AddButton({10, line}, TruncateString(Paper->metadata.title, 39),
                         A_BOLD, [Paper]() { SetPaper(Paper); });
-    interface.AddText({45, line++}, FormatAuthors(Paper->metadata.authors),
-                      A_ITALIC);
+    interface.AddText({50, line++}, FormatAuthors(Paper->metadata.authors),
+                      A_ITALIC, kTruncate);
   }
 }

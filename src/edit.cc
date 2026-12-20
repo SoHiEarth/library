@@ -135,8 +135,24 @@ void DrawEdit(Interface &interface, Library &library,
   interface.AddText({0, line}, "Local PDF Path", A_BOLD);
   if (!paper->local_pdf_path.has_value()) {
     interface.AddButton(
-        {value_margin, line++}, "[ Add Local PDF Path ]", A_BOLD,
+        {value_margin, line}, "[ Add Path ]", A_BOLD,
         [paper]() { paper->local_pdf_path = std::filesystem::path{}; });
+    if (paper->provider_data.has_value() &&
+        !paper->provider_data->pdf_url.empty()) {
+      interface.AddButton(
+          {value_margin * 2, line++}, "[ Download PDF ]", A_BOLD, [paper]() {
+            std::string url = paper->provider_data->pdf_url;
+            std::string filename = url.substr(url.find_last_of('/') + 1);
+            std::filesystem::path download_path =
+                std::filesystem::temp_directory_path() / filename;
+            std::string command =
+                "curl -L -o \"" + download_path.string() + "\" \"" + url + "\"";
+            int result = system(command.c_str());
+            if (result == 0) {
+              paper->local_pdf_path = download_path;
+            }
+          });
+    }
   } else {
     interface.AddInput({value_margin, line++}, &paper->local_pdf_path.value());
     if (!std::filesystem::exists(paper->local_pdf_path.value())) {

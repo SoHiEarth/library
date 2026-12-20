@@ -13,6 +13,11 @@ std::string TruncateString(const std::string &str, size_t max_length) {
 
 void InputText(Button *button, std::string *text,
                const std::function<void()> &callback) {
+  if (button) {
+    if (button->flags & kReplaceDefaultText) {
+      *text = "";
+    }
+  }
   while (true) {
     auto ch = getch();
     if (ch == '\n')
@@ -97,7 +102,7 @@ void Interface::HandleInput(int ch) {
 
 void Interface::DrawTabBar(Tab &current_tab) {
   if (!settings.simple_tab_bar)
-    AddSeparator(0, "-", kIgnoreSettings);
+    AddSeparator(0, "─", kIgnoreSettings);
   AddButton(
       {1, 1}, "Home", (current_tab == Tab::kHome) ? A_BOLD : 0,
       [&current_tab] { current_tab = Tab::kHome; }, kIgnoreSettings);
@@ -114,7 +119,7 @@ void Interface::DrawTabBar(Tab &current_tab) {
       {25, 1}, "Settings", (current_tab == Tab::kSettings) ? A_BOLD : 0,
       [&current_tab] { current_tab = Tab::kSettings; }, kIgnoreSettings);
   if (!settings.simple_tab_bar)
-    AddSeparator(2, "-", kIgnoreSettings);
+    AddSeparator(2, "─", kIgnoreSettings);
 }
 
 void Interface::Draw() {
@@ -129,29 +134,35 @@ void Interface::Draw() {
     current_button->style |= A_REVERSE;
 
   for (const auto text : content_) {
+    bool ignore_settings = text->flags & kIgnoreSettings;
+    bool force_right_align = text->flags & kForceRightAlign;
+    bool truncate = text->flags & kTruncate;
     if (text->position.y < 0 || text->position.y > LINES ||
         text->position.x < 0 || text->position.x > COLS) {
       continue;
     }
     attron(text->style);
-    if (text->flags & kIgnoreSettings)
-      mvaddstr(text->position.y, text->position.x, text->text.c_str());
-    else if (text->flags & kTruncate) {
-      std::string truncated_text = TruncateString(
-          text->text, COLS - text->position.x - settings.left_padding);
-      mvaddstr(text->position.y + settings.top_padding,
-               text->position.x + settings.left_padding,
-               truncated_text.c_str());
-    } else
-      mvaddstr(text->position.y + settings.top_padding,
-               text->position.x + settings.left_padding, text->text.c_str());
+    int y_position = text->position.y;
+    int x_position = text->position.x;
+    if (!ignore_settings) {
+      y_position += settings.top_padding;
+      x_position += settings.left_padding;
+    }
+    if (force_right_align) {
+      int right_padding = ignore_settings ? 0 : settings.right_padding;
+      x_position = COLS - text->text.length() - right_padding;
+    }
+    if (truncate && !ignore_settings) {
+      int available_width = COLS - x_position - settings.right_padding;
+      std::string truncated_text = TruncateString(text->text, available_width);
+      mvaddstr(y_position, x_position, truncated_text.c_str());
+    } else {
+      mvaddstr(y_position, x_position, text->text.c_str());
+    }
     attroff(text->style);
   }
-  if (current_button) {
+  if (current_button)
     current_button->style &= ~A_REVERSE;
-  }
-
-  // Basic commands
   mvaddstr(LINES - 2, 0,
            "Use arrow keys to navigate, Enter to select. Press 'q' to quit.");
 }

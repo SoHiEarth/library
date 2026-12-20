@@ -11,7 +11,13 @@ struct Position {
   int x = 0, y = 0;
 };
 
-enum SpecialFlags { kDefault, kIgnoreSettings, kTruncate };
+enum SpecialFlags {
+  kDefault = 0,
+  kIgnoreSettings = 1 << 0,
+  kTruncate = 1 << 1,
+  kForceRightAlign = 1 << 2,
+  kReplaceDefaultText = 1 << 3, // Only applies to input fields
+};
 
 struct Text {
   Position position;
@@ -57,7 +63,7 @@ public:
   void AddButton(Position position, std::string text, int style = 0,
                  const std::function<void()> &func = {}, int flags = 0,
                  const std::function<std::string()> &set_func = {});
-  void AddSeparator(int y, std::string character = "-", int flags = 0);
+  void AddSeparator(int y, std::string character = "─", int flags = 0);
   void HandleInput(int ch);
   void DrawTabBar(Tab &current_tab);
   void Draw();

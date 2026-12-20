@@ -38,14 +38,7 @@ void DrawHome(Interface &interface, Library &library) {
   }
 
   int line = 0;
-  interface.AddText({0, line}, "Welcome Back.", 0);
-  line += 2;
-  interface.AddText({0, line}, "Your Shelf", A_BOLD | A_ITALIC);
-  interface.AddButton({15, line++}, "[ Add New Paper ]", 0, [&library]() {
-    library.AddPaper({});
-    SetPaper(library.GetPapers().back());
-    quit_edit = false;
-  });
+  interface.AddText({0, line++}, "Welcome Back.", 0);
   interface.AddSeparator(line);
   line++;
   for (auto paper : library.GetPapers()) {
@@ -53,6 +46,6 @@ void DrawHome(Interface &interface, Library &library) {
     interface.AddButton({0, line}, TruncateString(paper->metadata.title, 29),
                         A_BOLD, [paper]() { SetPaper(paper); });
     interface.AddText({30, line++}, FormatAuthors(paper->metadata.authors),
-                      A_ITALIC);
+                      A_ITALIC, kTruncate);
   }
 }
