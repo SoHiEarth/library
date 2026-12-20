@@ -18,6 +18,17 @@ std::string TruncateString(const std::string &str, size_t max_length) {
   }
   return str.substr(0, max_length - 3) + "...";
 }
+
+std::string FormatAuthors(const std::vector<std::string> &authors) {
+  std::string result;
+  for (size_t i = 0; i < authors.size(); ++i) {
+    result += authors[i];
+    if (i < authors.size() - 1) {
+      result += ", ";
+    }
+  }
+  return result;
+}
 } // namespace
 
 void DrawHome(Interface &interface, Library &library) {
@@ -31,7 +42,7 @@ void DrawHome(Interface &interface, Library &library) {
   line += 2;
   interface.AddText({0, line}, "Your Shelf", A_BOLD | A_ITALIC);
   interface.AddButton({15, line++}, "[ Add New Paper ]", 0, [&library]() {
-    library.NewPaper("Title Not Set", "Author Not Set");
+    library.AddPaper({});
     SetPaper(library.GetPapers().back());
     quit_edit = false;
   });
@@ -39,8 +50,9 @@ void DrawHome(Interface &interface, Library &library) {
   line++;
   for (auto paper : library.GetPapers()) {
     bool open_edit = false;
-    interface.AddButton({0, line}, TruncateString(paper->title, 29), A_BOLD,
-                        [paper]() { SetPaper(paper); });
-    interface.AddText({30, line++}, paper->author, A_ITALIC);
+    interface.AddButton({0, line}, TruncateString(paper->metadata.title, 29),
+                        A_BOLD, [paper]() { SetPaper(paper); });
+    interface.AddText({30, line++}, FormatAuthors(paper->metadata.authors),
+                      A_ITALIC);
   }
 }

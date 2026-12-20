@@ -17,14 +17,25 @@ std::string TruncateString(const std::string &str, size_t max_length) {
   }
   return str.substr(0, max_length - 3) + "...";
 }
+
+std::string FormatAuthors(const std::vector<std::string> &authors) {
+  std::string result;
+  for (size_t i = 0; i < authors.size(); ++i) {
+    result += authors[i];
+    if (i < authors.size() - 1) {
+      result += ", ";
+    }
+  }
+  return result;
+}
 } // namespace
 
 std::string FormatToString(PaperFormat format) {
   switch (format) {
-  case PaperFormat::Physical:
-    return "PHYSICAL";
   case PaperFormat::Local:
     return "LOCAL (PDF)";
+  case PaperFormat::arXiv:
+    return "arXiv (PDF)";
   default:
     return "UNKNOWN";
   }
@@ -38,7 +49,7 @@ void DrawShelf(Interface &interface, Library &library) {
 
   int line = 0;
   interface.AddButton({0, line++}, "[ Add New Paper ]", A_BOLD, [&library]() {
-    library.NewPaper("Title Not Set", "Author Not Set");
+    library.AddPaper({});
     SetPaper(library.GetPapers().back());
     quit_edit = false;
   });
@@ -47,8 +58,9 @@ void DrawShelf(Interface &interface, Library &library) {
 
   for (auto Paper : library.GetPapers()) {
     interface.AddText({0, line}, "[ " + FormatToString(Paper->format) + " ]");
-    interface.AddButton({15, line}, TruncateString(Paper->title, 29), A_BOLD,
-                        [Paper]() { SetPaper(Paper); });
-    interface.AddText({45, line++}, Paper->author, A_ITALIC);
+    interface.AddButton({15, line}, TruncateString(Paper->metadata.title, 29),
+                        A_BOLD, [Paper]() { SetPaper(Paper); });
+    interface.AddText({45, line++}, FormatAuthors(Paper->metadata.authors),
+                      A_ITALIC);
   }
 }

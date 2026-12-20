@@ -11,7 +11,7 @@ struct Position {
   int x = 0, y = 0;
 };
 
-enum SpecialFlags { kDefault, kIgnoreSettings };
+enum SpecialFlags { kDefault, kIgnoreSettings, kTruncate };
 
 struct Text {
   Position position;

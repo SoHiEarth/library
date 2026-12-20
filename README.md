@@ -35,11 +35,17 @@ Invoke the tool with the `lib` command.
 
 ## Planned Features
 
-- [x] Adding books to the library
-- [x] Removing books from the library
+- [x] Adding papers to the library
+- [x] Removing papers from the library
 - [ ] Retriving metadata from local files and online sources
 - [ ] Retrieving papers from online providers
-- [ ] Adding local files as books
-- [ ] Notes database, both per-book and global
-- [ ] Searching for books
-- [ ] Sorting books
+- [ ] Adding local files as papers
+- [ ] Notes database, both per-paper and global
+- [ ] Searching for papers
+- [ ] Sorting papers
+
+## Acknowledgements
+
+- [pugixml](https://pugixml.org/) - XML parsing library
+- [ncurses](https://invisible-island.net/ncurses/) - Terminal UI library
+- arXiv - Thank you to arXiv for use of its open access interoperability.

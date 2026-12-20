@@ -2,6 +2,15 @@
 #include "ncurses.h"
 #include <format>
 
+namespace {
+std::string TruncateString(const std::string &str, size_t max_length) {
+  if (str.length() <= max_length) {
+    return str;
+  }
+  return str.substr(0, max_length - 3) + "...";
+}
+} // namespace
+
 void InputText(Button *button, std::string *text,
                const std::function<void()> &callback) {
   while (true) {
@@ -72,7 +81,8 @@ void Interface::HandleInput(int ch) {
     auto current_button = buttons_.at(selected);
     if (current_button) {
       try {
-        current_button->func();
+        if (current_button->func)
+          current_button->func();
         if (current_button->set_func)
           current_button->text = current_button->set_func();
       } catch (const std::exception &e) {
@@ -126,7 +136,13 @@ void Interface::Draw() {
     attron(text->style);
     if (text->flags & kIgnoreSettings)
       mvaddstr(text->position.y, text->position.x, text->text.c_str());
-    else
+    else if (text->flags & kTruncate) {
+      std::string truncated_text = TruncateString(
+          text->text, COLS - text->position.x - settings.left_padding);
+      mvaddstr(text->position.y + settings.top_padding,
+               text->position.x + settings.left_padding,
+               truncated_text.c_str());
+    } else
       mvaddstr(text->position.y + settings.top_padding,
                text->position.x + settings.left_padding, text->text.c_str());
     attroff(text->style);
