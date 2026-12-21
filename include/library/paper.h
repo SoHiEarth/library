@@ -1,6 +1,7 @@
 #ifndef LIBRARY_BOOK_H
 #define LIBRARY_BOOK_H
 
+#include "library/note.h"
 #include <chrono>
 #include <filesystem>
 #include <optional>
@@ -36,7 +37,7 @@ struct Paper {
 
   // sorting
   std::vector<std::string> tags{};
-  std::vector<std::string> notes{};
+  std::vector<PaperNote> notes{};
 
   Paper() = default;
   // TODO: Consider using DOI for more accurate comparison.

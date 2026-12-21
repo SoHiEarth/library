@@ -190,13 +190,14 @@ void DrawEdit(Interface &interface, Library &library,
                       });
   interface.AddText({0, line}, "Notes", A_BOLD);
   for (auto &note : paper->notes) {
-    interface.AddInput({value_margin, line++}, &note);
+    interface.AddInput({value_margin, line++}, &note.title);
+    interface.AddInput({value_margin * 2, line++}, &note.content);
   }
   if (paper->notes.empty()) {
     interface.AddText({value_margin, line++}, "(No notes)", A_DIM);
   }
   interface.AddButton({value_margin, line}, "[ Add Note ]", A_BOLD,
-                      [paper]() { paper->notes.push_back("Note Not Set"); });
+                      [paper]() { paper->notes.push_back({}); });
   interface.AddButton({value_margin * 2, line++}, "[ Remove Note ]", A_BOLD,
                       [paper]() {
                         if (!paper->notes.empty()) {

@@ -95,7 +95,14 @@ Library::Library() {
 
     if (paper_node.child("notes")) {
       for (auto note_node : paper_node.child("notes").children("note")) {
-        paper->notes.push_back(note_node.text().as_string());
+        paper->notes.push_back(PaperNote{
+            .paper = paper,
+            .created = std::chrono::system_clock::from_time_t(
+                std::stoll(note_node.attribute("created").as_string())),
+            .updated = std::chrono::system_clock::from_time_t(
+                std::stoll(note_node.attribute("updated").as_string())),
+            .title = note_node.attribute("title").as_string(),
+            .content = note_node.attribute("content").as_string()});
       }
     }
     papers_.push_back(paper);
