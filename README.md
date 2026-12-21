@@ -39,10 +39,22 @@ Invoke the tool with the `lib` command.
 - [x] Removing papers from the library
 - [x] Adding and opening local files as papers
 - [x] Retrieving papers from online providers
-- [ ] Retriving metadata from local files and online sources
+- [x] Retrieving metadata from online providers
+- [ ] Extracting metadata from local files
+- [ ] A more organized local filesystem for local papers
+- [ ] Duplication detection
+- [ ] Searching by metadata parameter
+- [ ] Searching by keywords
+- [ ] Collections for separating papers into groups
+- [ ] Reading progress, bookmarks, and per-page notes
+- [ ] Exporting papers and metadata to BibTeX
 - [ ] Notes database, both per-paper and global
 - [ ] Searching for papers
 - [ ] Sorting papers
+- [ ] Statistics page
+- [ ] Command line interface for all features
+- [ ] More online providers for retrieving papers and metadata
+- [ ] Cloud syncing for library and notes database (unclear if this will be implemented)
 
 ## Acknowledgements
 
