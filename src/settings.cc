@@ -7,10 +7,10 @@ void DrawSettings(Interface &interface, InterfaceSettings &interface_settings) {
   interface.AddText({0, line++}, "Settings", A_BOLD);
   interface.AddSeparator(line);
   interface.AddText({0, line++}, "Interface Settings", A_BOLD);
-  interface.AddText({0, line++}, "Left Padding:");
+  interface.AddText({0, line}, "Left Padding:");
   interface.AddInput({15, line++}, &interface_settings.left_padding);
-  interface.AddText({0, line++}, "Right Padding:");
+  interface.AddText({0, line}, "Right Padding:");
   interface.AddInput({15, line++}, &interface_settings.right_padding);
-  interface.AddText({0, line++}, "Top Padding:");
+  interface.AddText({0, line}, "Top Padding:");
   interface.AddInput({15, line++}, &interface_settings.top_padding);
 }
