@@ -1,0 +1,3 @@
+[submodule "external/xcurses"]
+	path = external/xcurses
+	url = https://github.com/sohiearth/xcurses.git
