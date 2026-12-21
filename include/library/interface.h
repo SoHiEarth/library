@@ -60,6 +60,7 @@ public:
                int flags = 0);
   void AddInput(Position position, std::string *text, int style = 0,
                 int flags = 0);
+  void AddInput(Position position, int *value, int style = 0, int flags = 0);
   void AddButton(Position position, std::string text, int style = 0,
                  const std::function<void()> &func = {}, int flags = 0,
                  const std::function<std::string()> &set_func = {});
@@ -69,7 +70,7 @@ public:
   void Draw();
   void Reset();
 
-  InterfaceSettings GetSettings();
+  InterfaceSettings &GetSettings();
   void SetSettings(InterfaceSettings settings_);
   Interface(InterfaceSettings settings_) : settings(settings_) {}
 };

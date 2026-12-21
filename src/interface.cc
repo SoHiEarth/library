@@ -62,6 +62,24 @@ void Interface::AddInput(Position position, std::string *text, int style,
   buttons_.push_back(button);
 }
 
+void Interface::AddInput(Position position, int *value, int style, int flags) {
+  auto button = std::make_shared<Button>(position, std::to_string(*value),
+                                         style, nullptr, flags);
+  button->func = [button, value, this]() {
+    std::string input_str = button->text;
+    InputText(button.get(), &input_str, [this]() { this->Draw(); });
+    try {
+      *value = std::stoi(input_str);
+    } catch (const std::invalid_argument &) {
+      button->text = std::to_string(*value); // Reset to previous value
+    } catch (const std::out_of_range &) {
+      button->text = std::to_string(*value); // Reset to previous value
+    }
+  };
+  content_.push_back(button);
+  buttons_.push_back(button);
+}
+
 void Interface::AddSeparator(int y, std::string separator, int flags) {
   for (int i = 0; i < COLS; i++) {
     content_.push_back(
@@ -180,7 +198,7 @@ void Interface::Reset() {
   buttons_.clear();
 }
 
-InterfaceSettings Interface::GetSettings() { return settings; }
+InterfaceSettings &Interface::GetSettings() { return settings; }
 
 void Interface::SetSettings(InterfaceSettings settings_) {
   settings = settings_;

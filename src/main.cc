@@ -5,7 +5,9 @@
 #include "library/interface.h"
 #include "library/library.h"
 #include "library/tabs/home.h"
+#include "library/tabs/notes.h"
 #include "library/tabs/search.h"
+#include "library/tabs/settings.h"
 #include "library/tabs/shelf.h"
 
 int main() {
@@ -37,6 +39,12 @@ int main() {
       break;
     case Tab::kSearch:
       DrawSearch(interface, library.value());
+      break;
+    case Tab::kNotes:
+      DrawNotes(interface, library.value());
+      break;
+    case Tab::kSettings:
+      DrawSettings(interface, interface.GetSettings());
       break;
     default:
       break;
