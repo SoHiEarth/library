@@ -26,6 +26,24 @@ void Library::RemovePaper(std::shared_ptr<Paper> paper) {
   std::erase(papers_, paper);
 }
 
+std::vector<Note> Library::GetNotes() { return notes_; }
+
+void Library::AddNote(std::string title, std::string content) {
+  notes_.push_back(Note{
+      std::chrono::system_clock::now(),
+      std::chrono::system_clock::now(),
+      title,
+      content,
+  });
+}
+
+void Library::RemoveNote(const Note &note) {
+  std::erase_if(notes_, [&](const Note &n) {
+    return n.created == note.created && n.title == note.title &&
+           n.content == note.content;
+  });
+}
+
 Library::Library() {
   pugi::xml_document doc;
   if (!std::filesystem::exists(library_path)) {
@@ -96,13 +114,12 @@ Library::Library() {
     if (paper_node.child("notes")) {
       for (auto note_node : paper_node.child("notes").children("note")) {
         paper->notes.push_back(PaperNote{
-            .paper = paper,
-            .created = std::chrono::system_clock::from_time_t(
+            std::chrono::system_clock::from_time_t(
                 std::stoll(note_node.attribute("created").as_string())),
-            .updated = std::chrono::system_clock::from_time_t(
+            std::chrono::system_clock::from_time_t(
                 std::stoll(note_node.attribute("updated").as_string())),
-            .title = note_node.attribute("title").as_string(),
-            .content = note_node.attribute("content").as_string()});
+            note_node.attribute("title").as_string(),
+            note_node.attribute("content").as_string(), paper});
       }
     }
     papers_.push_back(paper);
@@ -176,7 +193,14 @@ Library::~Library() {
       auto notes_node = paper_node.append_child("notes");
       for (const auto &note : paper->notes) {
         auto note_node = notes_node.append_child("note");
-        note_node.append_child(pugi::node_pcdata).set_value(note.c_str());
+        note_node.append_attribute("created") =
+            std::to_string(std::chrono::system_clock::to_time_t(note.created))
+                .c_str();
+        note_node.append_attribute("updated") =
+            std::to_string(std::chrono::system_clock::to_time_t(note.updated))
+                .c_str();
+        note_node.append_attribute("title") = note.title.c_str();
+        note_node.append_attribute("content") = note.content.c_str();
       }
     }
   }

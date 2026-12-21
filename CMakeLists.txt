@@ -3,18 +3,8 @@ project(lib)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED True)
 
+add_subdirectory(external/xcurses)
 find_package(CURL REQUIRED)
-find_package(Curses REQUIRED)
-if(Curses_FOUND AND NOT TARGET Curses::Curses)
-  add_library(Curses::Curses INTERFACE IMPORTED)
-  set_target_properties(
-    Curses::Curses
-    PROPERTIES
-      INTERFACE_LINK_LIBRARIES "${CURSES_LIBRARIES}"
-      INTERFACE_INCLUDE_DIRECTORIES "${CURSES_INCLUDE_DIRS}"
-  )
-endif()
-
 find_package(pugixml REQUIRED)
 
 add_executable(lib)
@@ -33,4 +23,4 @@ target_sources(lib PRIVATE
 )
 
 target_include_directories(lib PRIVATE include)
-target_link_libraries(lib PRIVATE CURL::libcurl Curses::Curses pugixml::pugixml)
+target_link_libraries(lib PRIVATE CURL::libcurl xcurses::xcurses pugixml::pugixml)
