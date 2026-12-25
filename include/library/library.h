@@ -23,7 +23,7 @@ public:
   void AddPaper(const AddPaperOptions &options);
   void RemovePaper(std::shared_ptr<Paper> paper);
 
-  std::vector<Note> GetNotes();
+  std::vector<Note> &GetNotes();
   void AddNote(std::string title, std::string content);
   void RemoveNote(const Note &note);
 

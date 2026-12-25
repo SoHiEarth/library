@@ -1,5 +1,6 @@
 #include "library/tabs/edit.h"
 #include "library/interface.h"
+#include <filesystem>
 #include <ncurses.h>
 #include <sys/wait.h>
 #include <unistd.h>
@@ -143,8 +144,11 @@ void DrawEdit(Interface &interface, Library &library,
           {value_margin * 2, line++}, "[ Download PDF ]", A_BOLD, [paper]() {
             std::string url = paper->provider_data->pdf_url;
             std::string filename = url.substr(url.find_last_of('/') + 1);
+            if (!std::filesystem::exists("pdfs")) {
+              std::filesystem::create_directory("pdfs");
+            }
             std::filesystem::path download_path =
-                std::filesystem::temp_directory_path() / filename;
+                std::filesystem::current_path() / "pdfs" / filename;
             std::string command =
                 "curl -L -o \"" + download_path.string() + "\" \"" + url + "\"";
             int result = system(command.c_str());
@@ -157,6 +161,25 @@ void DrawEdit(Interface &interface, Library &library,
     interface.AddInput({value_margin, line++}, &paper->local_pdf_path.value());
     if (!std::filesystem::exists(paper->local_pdf_path.value())) {
       interface.AddText({value_margin, line++}, "(File does not exist)", A_DIM);
+      if (paper->provider_data.has_value() &&
+          !paper->provider_data->pdf_url.empty()) {
+        interface.AddButton(
+            {value_margin, line++}, "[ Download PDF ]", A_BOLD, [paper]() {
+              std::string url = paper->provider_data->pdf_url;
+              std::string filename = url.substr(url.find_last_of('/') + 1);
+              if (!std::filesystem::exists("pdfs")) {
+                std::filesystem::create_directory("pdfs");
+              }
+              std::filesystem::path download_path =
+                  std::filesystem::current_path() / "pdfs" / filename;
+              std::string command = "curl -L -o \"" + download_path.string() +
+                                    "\" \"" + url + "\"";
+              int result = system(command.c_str());
+              if (result == 0) {
+                paper->local_pdf_path = download_path;
+              }
+            });
+      }
     } else if (!std::filesystem::is_regular_file(
                    paper->local_pdf_path.value())) {
       interface.AddText({value_margin, line++}, "(Not a regular file)", A_DIM);
@@ -190,8 +213,8 @@ void DrawEdit(Interface &interface, Library &library,
                       });
   interface.AddText({0, line}, "Notes", A_BOLD);
   for (auto &note : paper->notes) {
-    interface.AddInput({value_margin, line++}, &note.title);
-    interface.AddInput({value_margin * 2, line++}, &note.content);
+    interface.AddInput({value_margin, line++}, &note.title, A_BOLD, kTruncate);
+    interface.AddInput({value_margin * 2, line++}, &note.content, 0, kTruncate);
   }
   if (paper->notes.empty()) {
     interface.AddText({value_margin, line++}, "(No notes)", A_DIM);

@@ -26,7 +26,7 @@ void Library::RemovePaper(std::shared_ptr<Paper> paper) {
   std::erase(papers_, paper);
 }
 
-std::vector<Note> Library::GetNotes() { return notes_; }
+std::vector<Note> &Library::GetNotes() { return notes_; }
 
 void Library::AddNote(std::string title, std::string content) {
   notes_.push_back(Note{

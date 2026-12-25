@@ -32,7 +32,7 @@ int main() {
     interface.DrawTabBar(current_tab);
     switch (current_tab) {
     case Tab::kHome:
-      DrawHome(interface, library.value());
+      DrawHome(interface, library.value(), current_tab);
       break;
     case Tab::kShelf:
       DrawShelf(interface, library.value());
