@@ -16,6 +16,13 @@ Invoke the tool with the `lib` command.
 
 ## Installation
 
+### Platform Support
+
+1. Linux (Fully supported, release binaries available.)
+2. MacOS (Compiles and builds, no release binaries.)
+
+_**Windows is not supported! While we work on a Windows version, try using WSL2 or a Linux VM.**_
+
 ### Required Libraries
 
 - `ncurses`
@@ -26,7 +33,17 @@ Invoke the tool with the `lib` command.
 
 > Install using the package manager of your choice.
 
-### Building
+### Release Binaries (Linux Only)
+
+1. Download the latest release from the [releases page](https://github.com/sohiearth/library/releases).
+2. Run the following commands in your terminal:
+
+```bash
+./lib-linux
+
+```
+
+### Building from Source
 
 1. Clone the repo using `git clone https://github.com/sohiearth/library lib` (Use the `lib` directory to prevent conflicts with MacOS)
 2. `cd` into the cloned directory.
