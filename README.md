@@ -2,6 +2,8 @@
 
 A CLI tool that acts as a manager for small home libraries.
 
+![Screenshot](screenshot.png)
+
 ## Motivation
 
 I wanted a way to sort all of my papers I downloaded and stored from multiple sources, most with cryptic filenames like "199708311420.pdf" (???)
