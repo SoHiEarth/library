@@ -52,7 +52,7 @@ jobs:
         echo "build-output-dir=${{ github.workspace }}/build" >> "$GITHUB_OUTPUT"
 
     - name: Clone submodules
-      run: git submodule update --remote
+      run: git submodule update --init --recursive
 
     - name: Install Dependencies (Ubuntu)
       if: matrix.os == 'ubuntu-latest'
